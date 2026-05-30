@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토론 타이머</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="container">
+        <h1 class="title">토론 타이머</h1>
+
+        <!-- 현재 단계 표시 -->
+        <div class="stage-indicator">
+            <button class="stage-btn active" data-stage="0">1차 입론</button>
+            <span class="stage-arrow">→</span>
+            <button class="stage-btn" data-stage="1">2차 반론</button>
+            <span class="stage-arrow">→</span>
+            <button class="stage-btn" data-stage="2">최종 발언</button>
+        </div>
+
+        <!-- 팀 선택 -->
+        <div class="team-selector">
+            <button class="team-btn team-pro active" data-team="pro">찬성</button>
+            <button class="team-btn team-con" data-team="con">반대</button>
+        </div>
+
+        <!-- 타이머 디스플레이 -->
+        <div id="timer-display" class="timer-display">
+            <span id="minutes">02</span><span class="colon">:</span><span id="seconds">00</span>
+        </div>
+
+        <!-- 컨트롤 버튼 -->
+        <div class="controls">
+            <button id="btn-start" class="ctrl-btn btn-start" aria-label="시작">▶ 시작</button>
+            <button id="btn-pause" class="ctrl-btn btn-pause" aria-label="일시정지" disabled>⏸ 일시정지</button>
+            <button id="btn-reset" class="ctrl-btn btn-reset" aria-label="리셋">↺ 리셋</button>
+        </div>
+
+        <!-- 안내 문구 -->
+        <p class="hint">스페이스바: 시작/일시정지 | R: 리셋</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
