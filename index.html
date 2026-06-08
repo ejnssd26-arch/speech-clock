@@ -12,11 +12,17 @@
 
         <!-- 현재 단계 표시 -->
         <div class="stage-indicator">
-            <button class="stage-btn active" data-stage="0">1차 입론</button>
-            <span class="stage-arrow">→</span>
-            <button class="stage-btn" data-stage="1">2차 반론</button>
-            <span class="stage-arrow">→</span>
-            <button class="stage-btn" data-stage="2">최종 발언</button>
+            <button class="stage-btn active" data-stage="0">입론</button>
+            <button class="stage-btn" data-stage="1">교차 질의 및 반박</button>
+            <button class="stage-btn" data-stage="2">작전타임</button>
+            <button class="stage-btn" data-stage="3">자유토론</button>
+            <button class="stage-btn" data-stage="4">최종 발언</button>
+        </div>
+
+        <!-- 하위 단계 선택 (교차 질의 및 반박 단계에서만 표시) -->
+        <div class="sub-stage-selector" style="display: none">
+            <button class="sub-stage-btn active" data-substage="0">질의</button>
+            <button class="sub-stage-btn" data-substage="1">반박</button>
         </div>
 
         <!-- 팀 선택 -->
@@ -28,6 +34,23 @@
         <!-- 타이머 디스플레이 -->
         <div id="timer-display" class="timer-display">
             <span id="minutes">02</span><span class="colon">:</span><span id="seconds">00</span>
+        </div>
+
+        <!-- 시간 설정 -->
+        <div class="time-setter">
+            <input type="number" id="time-min" min="0" max="59" value="2" class="time-input">
+            <label for="time-min">분</label>
+            <input type="number" id="time-sec" min="0" max="59" value="0" class="time-input">
+            <label for="time-sec">초</label>
+        </div>
+
+        <!-- 추가 시간 -->
+        <div class="additional-time">
+            <button class="btn-quick-add" data-seconds="10">+10초</button>
+            <button class="btn-quick-add" data-seconds="30">+30초</button>
+            <button class="btn-quick-add" data-seconds="60">+1분</button>
+            <button class="btn-zero" id="btn-zero">0초</button>
+            <span class="error-message" id="error-msg" style="display: none"></span>
         </div>
 
         <!-- 컨트롤 버튼 -->

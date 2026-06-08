@@ -7,8 +7,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #1a1a2e;
-    color: #eee;
+    background: #1e3a5f;
+    color: #f0f4f8;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -18,7 +18,7 @@ body {
 
 /* 경고 상태 배경 */
 body.warning {
-    background: #4a3f00;
+    background: #5c4a00;
 }
 
 body.danger {
@@ -39,10 +39,12 @@ body.danger {
 }
 
 .title {
-    font-size: 1.8rem;
+    font-size: 2rem;
     margin-bottom: 1.5rem;
-    font-weight: 300;
+    font-weight: 600;
     letter-spacing: 0.1em;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 /* 단계 표시 */
@@ -50,37 +52,45 @@ body.danger {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     margin-bottom: 2rem;
     flex-wrap: wrap;
 }
 
 .stage-btn {
-    background: #2a2a4a;
-    border: 2px solid #444;
-    color: #999;
-    padding: 0.6rem 1.2rem;
+    background: linear-gradient(180deg, #3d6a9e 0%, #264a73 100%);
+    border: 2px solid #5a9fd4;
+    color: #d0e8ff;
+    padding: 0.7rem 1.3rem;
     border-radius: 2rem;
     font-size: 1rem;
+    font-weight: 500;
     cursor: pointer;
     transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .stage-btn.active {
-    background: #3a5fcd;
-    border-color: #5b8def;
-    color: #fff;
+    background: linear-gradient(180deg, #5ba3e6 0%, #3578c0 100%);
+    border-color: #8ec8ff;
+    color: #ffffff;
     font-weight: bold;
-    transform: scale(1.05);
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(53, 120, 192, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .stage-btn:hover {
-    border-color: #5b8def;
+    border-color: #8ec8ff;
+    background: linear-gradient(180deg, #4a80b8 0%, #305a85 100%);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
 }
 
-.stage-arrow {
-    color: #666;
-    font-size: 1.2rem;
+.stage-btn:active {
+    transform: scale(0.97) translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 /* 팀 선택 */
@@ -99,32 +109,35 @@ body.danger {
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .team-pro {
-    background: #1b4332;
-    color: #95d5b2;
-    border-color: #2d6a4f;
+    background: linear-gradient(180deg, #2d8a5f 0%, #1b5e3c 100%);
+    color: #b8f5d8;
+    border-color: #40b882;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .team-pro.active {
-    background: #2d6a4f;
-    color: #fff;
-    border-color: #52b788;
-    box-shadow: 0 0 20px rgba(82, 183, 136, 0.3);
+    background: linear-gradient(180deg, #40b882 0%, #2d8a5f 100%);
+    color: #ffffff;
+    border-color: #6dd8a5;
+    box-shadow: 0 0 20px rgba(64, 184, 130, 0.4), 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .team-con {
-    background: #3d1f1f;
-    color: #f4a0a0;
-    border-color: #6b2c2c;
+    background: linear-gradient(180deg, #a03030 0%, #6b2020 100%);
+    color: #ffb8b8;
+    border-color: #d04545;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .team-con.active {
-    background: #6b2c2c;
-    color: #fff;
-    border-color: #e74c3c;
-    box-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+    background: linear-gradient(180deg, #d04545 0%, #a03030 100%);
+    color: #ffffff;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.4), 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* 타이머 디스플레이 */
@@ -136,20 +149,22 @@ body.danger {
     margin: 1rem 0;
     padding: 1rem;
     border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     transition: color 0.3s, text-shadow 0.3s;
-    color: #fff;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    text-shadow: none;
+    -webkit-font-smoothing: antialiased;
 }
 
 .timer-display.warning {
-    color: #ffd60a;
-    text-shadow: 0 0 30px rgba(255, 214, 10, 0.5);
+    color: #ffe234;
+    text-shadow: none;
 }
 
 .timer-display.danger {
-    color: #ff3333;
-    text-shadow: 0 0 40px rgba(255, 51, 51, 0.7);
+    color: #ff4444;
+    text-shadow: none;
     animation: pulse-text 0.5s infinite alternate;
 }
 
@@ -158,7 +173,12 @@ body.danger {
     to { opacity: 0.6; }
 }
 
+/* 콜론 — 기본은 깜빡임 없음, blinking 클래스 추가 시만 깜빡임 */
 .colon {
+    /* no animation by default */
+}
+
+.colon.blinking {
     animation: blink 1s step-end infinite;
 }
 
@@ -183,6 +203,8 @@ body.danger {
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .ctrl-btn:disabled {
@@ -191,39 +213,188 @@ body.danger {
 }
 
 .btn-start {
-    background: #2ecc71;
+    background: linear-gradient(180deg, #3de87a 0%, #27ae60 100%);
     color: #fff;
 }
 
 .btn-start:hover:not(:disabled) {
-    background: #27ae60;
+    background: linear-gradient(180deg, #27ae60 0%, #1e8c4e 100%);
     transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
 }
 
 .btn-pause {
-    background: #f39c12;
+    background: linear-gradient(180deg, #f5b041 0%, #e67e22 100%);
     color: #fff;
 }
 
 .btn-pause:hover:not(:disabled) {
-    background: #e67e22;
+    background: linear-gradient(180deg, #e67e22 0%, #d35400 100%);
     transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(230, 126, 34, 0.4);
 }
 
 .btn-reset {
-    background: #e74c3c;
+    background: linear-gradient(180deg, #ef5350 0%, #c0392b 100%);
     color: #fff;
 }
 
 .btn-reset:hover:not(:disabled) {
-    background: #c0392b;
+    background: linear-gradient(180deg, #c0392b 0%, #962d22 100%);
     transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(192, 57, 43, 0.4);
 }
 
 .hint {
     margin-top: 1.5rem;
-    color: #888;
+    color: #b8d4ec;
     font-size: 0.9rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 하위 단계 선택 */
+.sub-stage-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.sub-stage-btn {
+    background: linear-gradient(180deg, #5b3d8f 0%, #3d2766 100%);
+    border: 3px solid #8a5fc7;
+    color: #dbc8f5;
+    padding: 0.8rem 2.5rem;
+    border-radius: 2rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.sub-stage-btn.active {
+    background: linear-gradient(180deg, #9b59b6 0%, #7c4dba 100%);
+    border-color: #c39ddb;
+    color: #ffffff;
+    font-weight: bold;
+    transform: scale(1.08);
+    box-shadow: 0 5px 12px rgba(155, 89, 182, 0.5);
+}
+
+.sub-stage-btn:hover {
+    border-color: #c39ddb;
+    transform: translateY(-2px);
+}
+
+/* 시간 설정 영역 */
+.time-setter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* 추가 시간 영역 */
+.additional-time {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+/* 시간 입력 필드 */
+.time-input {
+    width: 60px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #5a9fd4;
+    color: #ffffff;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: border-color 0.3s;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.time-input:focus {
+    outline: none;
+    border-color: #8ec8ff;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 8px rgba(142, 200, 255, 0.3);
+}
+
+.time-input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 분/초 라벨 */
+label {
+    color: #d0e8ff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 빠른 추가 시간 버튼 */
+.btn-quick-add {
+    background: linear-gradient(180deg, #7c4dba 0%, #5b3d8f 100%);
+    color: #fff;
+    padding: 0.55rem 1.3rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-quick-add:hover {
+    background: linear-gradient(180deg, #9b59b6 0%, #7c4dba 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(124, 77, 186, 0.4);
+}
+
+/* 0초 버튼 (강제 종료) */
+.btn-zero {
+    background: linear-gradient(180deg, #e74c3c 0%, #a83229 100%);
+    color: #fff;
+    padding: 0.55rem 1.3rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-zero:hover {
+    background: linear-gradient(180deg, #c0392b 0%, #8b2020 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(192, 57, 43, 0.4);
+}
+
+/* 에러 메시지 */
+.error-message {
+    color: #ff8a8a;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.error-message.visible {
+    display: block;
 }
 
 /* 반응형 */
@@ -233,12 +404,33 @@ body.danger {
     }
 
     .title {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
     }
 
     .stage-btn {
-        padding: 0.4rem 0.8rem;
+        padding: 0.5rem 0.9rem;
         font-size: 0.85rem;
+    }
+
+    .sub-stage-btn {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.8rem;
+    }
+
+    .time-input {
+        width: 50px;
+        padding: 0.4rem;
+        font-size: 1rem;
+    }
+
+    .btn-quick-add {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-zero {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
     }
 
     .team-btn {
@@ -254,16 +446,44 @@ body.danger {
 
 @media (max-width: 480px) {
     .stage-indicator {
-        gap: 0.3rem;
+        gap: 0.4rem;
     }
 
     .stage-btn {
-        padding: 0.3rem 0.6rem;
+        padding: 0.4rem 0.7rem;
         font-size: 0.75rem;
     }
 
-    .stage-arrow {
+    .sub-stage-selector {
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .sub-stage-btn {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .time-setter,
+    .additional-time {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .time-input {
+        width: 45px;
+        padding: 0.3rem;
         font-size: 0.9rem;
+    }
+
+    .btn-quick-add {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-zero {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.85rem;
     }
 
     .team-btn {
