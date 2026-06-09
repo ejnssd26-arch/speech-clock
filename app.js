@@ -7,7 +7,7 @@ const STAGES = [
         { id: 'question', label: '질의', defaultTime: 60 },
         { id: 'rebuttal', label: '반박', defaultTime: 120 }
     ]},
-    { id: 'strategy', label: '작전타임', defaultTime: 120, subStages: null },
+    { id: 'strategy', label: '작전타임', defaultTime: 180, subStages: null },
     { id: 'free', label: '자유토론', defaultTime: 600, subStages: null },
     { id: 'closing', label: '최종 발언', defaultTime: 120, subStages: null }
 ];
